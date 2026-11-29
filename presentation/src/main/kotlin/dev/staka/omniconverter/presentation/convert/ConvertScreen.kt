@@ -145,7 +145,8 @@ private fun ChooseTarget(
     val rows = visible.size + if (hidden > 0) 1 else 0
 
     LazyColumn(
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 16.dp),
+        modifier = Modifier.padding(bottom = padding.calculateBottomPadding()),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 8.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         itemsIndexed(visible, key = { _, file -> file.uri }) { index, file ->
